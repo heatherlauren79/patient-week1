@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 1: Pain Recovery Protocol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        
+        .score-banner {
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .score-banner h3 {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcf7f);
+            height: 100%;
+            width: 59%;
+            display: flex;
+            align-items: center;
+            padding-left: 15px;
+            font-weight: bold;
+            transition: width 0.5s ease;
+        }
+        
+        .intro-section {
+            padding: 40px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .intro-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        .intro-section p {
+            line-height: 1.8;
+            color: #495057;
+            margin-bottom: 15px;
+        }
+        
+        .two-pronged {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .approach-card {
+            flex: 1;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .approach-card h3 {
+            color: #764ba2;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .approach-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .approach-card li {
+            padding: 5px 0;
+            color: #6c757d;
+        }
+        
+        .approach-card li:before {
+            content: "✓ ";
+            color: #6bcf7f;
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        
+        .days-container {
+            padding: 40px;
+        }
+        
+        .day-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .day-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .day-title {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .day-date {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+        
+        .day-theme {
+            background: linear-gradient(135deg, #667eea15, #764ba215);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .day-theme h4 {
+            color: #495057;
+            margin-bottom: 5px;
+        }
+        
+        .education-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .education-section h4 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .education-section p {
+            line-height: 1.7;
+            color: #495057;
+            margin-bottom: 10px;
+        }
+        
+        .key-concept {
+            background: white;
+            padding: 15px;
+            border-left: 3px solid #ffd93d;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .exercises-section {
+            margin-top: 25px;
+        }
+        
+        .exercises-section h4 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+        
+        .exercise-item {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-time {
+            background: #667eea;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+        
+        .exercise-title {
+            font-weight: 600;
+            color: #495057;
+            font-size: 1.1em;
+        }
+        
+        .exercise-content {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+        
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .checkbox-wrapper label {
+            cursor: pointer;
+            color: #6c757d;
+            user-select: none;
+        }
+        
+        .special-note {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .special-note h5 {
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .special-note p {
+            color: #856404;
+            line-height: 1.6;
+        }
+        
+        .completed-day {
+            opacity: 0.7;
+            background: #f0f9ff;
+        }
+        
+        .completed-day .day-title {
+            text-decoration: line-through;
+        }
+        
+        @media (max-width: 768px) {
+            .two-pronged {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .container {
+                border-radius: 0;
+            }
+            
+            body {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Week 1: Foundation</h1>
+            <div class="subtitle">Understanding Your Brain's Role in Pain</div>
+            
+            <div class="score-banner">
+                <h3>Your Central Sensitization Score: 59</h3>
+                <p>Through this program, we'll work to dial down your nervous system's sensitivity</p>
+                <div class="progress-bar">
+                    <div class="progress-fill">59 → Goal: <30</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="intro-section">
+            <h2>Your Personalized Two-Pronged Approach</h2>
+            <p>Since you have both endometriosis and adenomyosis, we know there's likely a structural component to your pain. But here's the key insight: your nervous system has turned the volume up to a 12 when it should be at a 3 or 4. We're going to work on both fronts simultaneously.</p>
+            
+            <div style="background: #e8f4f8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #17a2b8;">
+                <h3 style="color: #17a2b8; margin-bottom: 10px;">📓 Before You Start: Get Your Healing Journal</h3>
+                <p style="margin-bottom: 10px;">You'll need a dedicated journal for this program. This isn't optional - writing by hand activates different brain circuits than typing and helps process emotions more effectively.</p>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="padding: 5px 0;">✓ Any notebook works - fancy or simple</li>
+                    <li style="padding: 5px 0;">✓ Keep it private - this is just for you</li>
+                    <li style="padding: 5px 0;">✓ You'll write in it daily for exercises</li>
+                    <li style="padding: 5px 0;">✓ It becomes your evidence file and progress tracker</li>
+                </ul>
+            </div>
+            
+            <div class="two-pronged">
+                <div class="approach-card">
+                    <h3>🧬 Body Approach</h3>
+                    <p>Reducing physical inflammation through:</p>
+                    <ul>
+                        <li>Targeted supplements</li>
+                        <li>Anti-inflammatory medications</li>
+                        <li>Dietary modifications</li>
+                        <li>Hormonal management</li>
+                    </ul>
+                </div>
+                
+                <div class="approach-card">
+                    <h3>🧠 Brain Approach</h3>
+                    <p>Reducing neuroplastic amplification through:</p>
+                    <ul>
+                        <li>Pain Reprocessing Therapy (PRT)</li>
+                        <li>Emotional awareness & expression</li>
+                        <li>Neural circuit retraining</li>
+                        <li>Nervous system regulation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="days-container">
+            <!-- Day 1 -->
+            <div class="day-card" id="day1">
+                <div class="day-header">
+                    <span class="day-title">Day 1: Assessment & Understanding</span>
+                    <span class="day-date">Getting Started</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Discovering Your Pain Pattern</h4>
+                    <p>We'll assess whether your pain has neuroplastic features that we can target.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 Understanding Neuroplastic Pain</h4>
+                    <p>Even with conditions like endometriosis, the brain can amplify pain signals far beyond what the tissue damage would normally cause. Think of it like this: if endometriosis is the match, your nervous system has turned it into a bonfire.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Key Insight:</strong> In the Boulder Back Pain Study, 66% of patients became pain-free in just 4 weeks using these techniques - even those with structural findings on their MRIs.
+                    </div>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">FIT Criteria Assessment</span>
+                            <span class="exercise-time">15 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Why this matters:</strong> The FIT criteria help determine if your pain has neuroplastic features we can target. The more items you check, the more your brain is involved in creating/maintaining pain.</p>
+                            
+                            <div style="margin: 15px 0;">
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit1" class="fit-checkbox">
+                                    <label for="fit1"><strong>Inconsistent symptoms:</strong> Pain varies without clear physical cause (different times of day, different intensities for same activity)</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit2" class="fit-checkbox">
+                                    <label for="fit2"><strong>Triggered by stress:</strong> Pain worse during emotional stress, arguments, deadlines, or anxiety</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit3" class="fit-checkbox">
+                                    <label for="fit3"><strong>Started during stress:</strong> Pain began during divorce, job loss, trauma, caregiving, or other life stress</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit4" class="fit-checkbox">
+                                    <label for="fit4"><strong>Spreads/moves:</strong> Pain spreads to new areas or jumps around the body</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit5" class="fit-checkbox">
+                                    <label for="fit5"><strong>Delayed onset:</strong> Pain shows up hours/days after activity rather than during</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit6" class="fit-checkbox">
+                                    <label for="fit6"><strong>Bilateral symptoms:</strong> Pain on both sides of body (both hips, both shoulders, etc.)</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit7" class="fit-checkbox">
+                                    <label for="fit7"><strong>Multiple symptoms:</strong> Have several issues (pain + fatigue + digestive + headaches, etc.)</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit8" class="fit-checkbox">
+                                    <label for="fit8"><strong>Childhood stress:</strong> History of childhood trauma, neglect, or chronic stress</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit9" class="fit-checkbox">
+                                    <label for="fit9"><strong>Personality traits:</strong> Perfectionist, people-pleaser, self-critical, or highly responsible</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit10" class="fit-checkbox">
+                                    <label for="fit10"><strong>Symptom preoccupation:</strong> Think about symptoms often, monitor body constantly</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit11" class="fit-checkbox">
+                                    <label for="fit11"><strong>Triggers don't make sense:</strong> Pain from gentle touch, weather, foods, or activities that shouldn't cause damage</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fit12" class="fit-checkbox">
+                                    <label for="fit12"><strong>Better with distraction:</strong> Pain improves when engaged in enjoyable activities or on vacation</label>
+                                </div>
+                            </div>
+                            
+                            <div style="background: #e8f4f8; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                <p><strong>What your checks mean:</strong> Each item you checked is evidence that your brain is involved in creating or maintaining your pain. Even 2-3 checks means these techniques can help. The more you checked, the more your nervous system (not just your endometriosis) is driving your pain.</p>
+                            </div>
+                            
+                            <div class="checkbox-wrapper" style="margin-top: 20px;">
+                                <input type="checkbox" id="day1-fit">
+                                <label for="day1-fit">Completed FIT assessment</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Morning Safety Affirmations</span>
+                            <span class="exercise-time">5 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Why morning affirmations?</strong> Your brain is most suggestible in the first 30 minutes after waking. Starting with safety messages literally rewires your nervous system's baseline for the entire day. Studies show this practice alone can reduce pain by 30%.</p>
+                            
+                            <p style="margin-top: 15px;"><strong>Instructions:</strong></p>
+                            <ol>
+                                <li>Sit up in bed before checking your phone</li>
+                                <li>Place one hand on your heart, one on your belly</li>
+                                <li>Take 3 deep breaths</li>
+                                <li>Write these affirmations in your journal (writing by hand is crucial - it activates different brain regions than typing)</li>
+                            </ol>
+                            
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                                <p style="font-style: italic; margin-bottom: 10px;">"My nervous system is just being overprotective"</p>
+                                <p style="font-style: italic; margin-bottom: 10px;">"I can teach my brain to dial down the volume"</p>
+                                <p style="font-style: italic;">"My body is stronger than my pain"</p>
+                            </div>
+                            
+                            <p><strong>Then add one personal affirmation</strong> based on your biggest fear. For example:</p>
+                            <ul>
+                                <li>If you fear damage: "My body knows how to heal"</li>
+                                <li>If you fear it's forever: "This is temporary, I am healing"</li>
+                                <li>If you fear getting worse: "I am getting better every day"</li>
+                            </ul>
+                            
+                            <div class="checkbox-wrapper" style="margin-top: 15px;">
+                                <input type="checkbox" id="day1-morning">
+                                <label for="day1-morning">Wrote all affirmations in my journal</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Pain Inconsistency Tracking</span>
+                            <span class="exercise-time">5 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Note one way your pain doesn't match what structural damage would cause:</p>
+                            <ul>
+                                <li>Does it sometimes disappear completely?</li>
+                                <li>Does it move to different locations?</li>
+                                <li>Is it worse with stress rather than physical activity?</li>
+                            </ul>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day1-tracking">
+                                <label for="day1-tracking">Noted today's inconsistency</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Evening Visualization</span>
+                            <span class="exercise-time">2 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Before bed, close your eyes and imagine yourself completely pain-free. See yourself doing an activity you love without any discomfort. Hold this image for 2 minutes.</p>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day1-evening">
+                                <label for="day1-evening">Completed visualization</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 2 -->
+            <div class="day-card" id="day2">
+                <div class="day-header">
+                    <span class="day-title">Day 2: How Your Brain Creates Pain</span>
+                    <span class="day-date">Building Understanding</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Predictive Processing</h4>
+                    <p>Understanding how your brain predicts and creates pain sensations.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 Your Brain as a Prediction Machine</h4>
+                    <p>Your brain doesn't just react to signals from your body - it actively predicts what you should feel based on past experiences, beliefs, and current context. With endometriosis, your brain has learned to expect pain and often creates it before any signal from your pelvis even arrives.</p>
+                    
+                    <div class="key-concept">
+                        <strong>The Helicopter Story:</strong> Vietnam veterans would experience pain when hearing helicopters - their brains predicted danger and created real, physical pain. Your brain might be doing the same with certain movements, times of month, or stress.
+                    </div>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Morning Calm Routine</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>No phone for the first 30 minutes after waking. Instead:</p>
+                            <ul>
+                                <li>Take 5 slow, deep breaths</li>
+                                <li>Stretch gently in bed</li>
+                                <li>Set a positive intention for the day</li>
+                            </ul>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day2-morning">
+                                <label for="day2-morning">Completed calm morning routine</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Identify Your Predictions</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>List 3 situations where you expect pain (your brain's predictions):</p>
+                            <ul>
+                                <li>Example: "I always hurt more before meetings"</li>
+                                <li>Example: "Sitting for more than 20 minutes causes pain"</li>
+                                <li>Example: "Stress conversations trigger flares"</li>
+                            </ul>
+                            <p><em>Write these in your journal - we'll work with them later</em></p>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day2-predictions">
+                                <label for="day2-predictions">Identified my pain predictions</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Evidence Gathering</span>
+                            <span class="exercise-time">5 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Find ONE piece of evidence that your pain is neuroplastic:</p>
+                            <ul>
+                                <li>A time pain disappeared during something enjoyable</li>
+                                <li>Pain that moved or spread to new areas</li>
+                                <li>Pain that doesn't match your cycle pattern</li>
+                            </ul>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day2-evidence">
+                                <label for="day2-evidence">Found my evidence</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="special-note">
+                    <h5>💡 Remember</h5>
+                    <p>We're not saying your endometriosis isn't real - we're saying your brain has learned to amplify those signals. By teaching it new patterns, we can turn down the volume while still treating the underlying condition.</p>
+                </div>
+            </div>
+            
+            <!-- Day 3 -->
+            <div class="day-card" id="day3">
+                <div class="day-header">
+                    <span class="day-title">Day 3: The Pain-Fear Cycle</span>
+                    <span class="day-date">Breaking the Loop</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Understanding How Fear Fuels Pain</h4>
+                    <p>Discovering how fear and attention amplify pain signals.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 The Vicious Cycle</h4>
+                    <p>Pain creates fear → Fear creates muscle tension → Tension creates more pain → More pain creates more fear. With pelvic pain, this cycle is especially powerful because the area feels vulnerable and the pain can be so intimate and distressing.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Breaking News:</strong> Studies show that people who monitor their pain closely (pain diaries) actually experience MORE pain. The more attention we give pain, the louder it gets.
+                    </div>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Fear Inventory Deep Dive</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Why examine your fears?</strong> Fear is literally the fuel that keeps pain burning. Each fear creates muscle tension, increases inflammation, and tells your brain "we're in danger!" By identifying your specific fears, we know exactly what to target.</p>
+                            
+                            <div style="margin: 15px 0;">
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fear1" class="fear-checkbox">
+                                    <label for="fear1">I'm afraid the pain means damage is occurring</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fear2" class="fear-checkbox">
+                                    <label for="fear2">I worry the pain will never go away</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fear3" class="fear-checkbox">
+                                    <label for="fear3">I fear the pain will get worse</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fear4" class="fear-checkbox">
+                                    <label for="fear4">I'm scared to do certain activities</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fear5" class="fear-checkbox">
+                                    <label for="fear5">I fear I'll have to give up things I love</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fear6" class="fear-checkbox">
+                                    <label for="fear6">I worry others think I'm exaggerating</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fear7" class="fear-checkbox">
+                                    <label for="fear7">I fear being a burden to others</label>
+                                </div>
+                                <div class="checkbox-wrapper">
+                                    <input type="checkbox" id="fear8" class="fear-checkbox">
+                                    <label for="fear8">I'm afraid of flare-ups</label>
+                                </div>
+                            </div>
+                            
+                            <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                <p><strong>How to work with your fears:</strong> Each fear you checked is keeping your nervous system in high alert. In your journal, pick your biggest fear and explore it. We'll systematically dismantle these fears over the coming weeks through evidence-gathering and safe exposure.</p>
+                            </div>
+                            
+                            <p style="margin-top: 15px;"><strong>Journal Reflection:</strong> Pick your biggest fear and write about:</p>
+                            <ul>
+                                <li>When did this fear start?</li>
+                                <li>What evidence supports this fear?</li>
+                                <li>What evidence contradicts it?</li>
+                                <li>How would you feel if this fear wasn't true?</li>
+                            </ul>
+                            
+                            <div class="checkbox-wrapper" style="margin-top: 15px;">
+                                <input type="checkbox" id="day3-fears">
+                                <label for="day3-fears">Completed fear inventory and journal reflection</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">First Writing Exercise</span>
+                            <span class="exercise-time">25 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>The "25-Minute Jog" exercise:</p>
+                            <ul>
+                                <li><strong>5 minutes:</strong> Create a web/cluster around your biggest current stressor</li>
+                                <li><strong>10 minutes:</strong> Free-write about your feelings (let it flow, don't edit)</li>
+                                <li><strong>10 minutes:</strong> Process what you wrote using phrases like "I realize..." "I understand..." "I see that..."</li>
+                            </ul>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day3-writing">
+                                <label for="day3-writing">Completed writing exercise</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Attention Redirect Practice</span>
+                            <span class="exercise-time">5 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>When you notice pain today, try this:</p>
+                            <ol>
+                                <li>Notice it briefly ("Oh, there's that sensation")</li>
+                                <li>Don't analyze or fear it</li>
+                                <li>Redirect attention to something engaging</li>
+                                <li>Note if the pain changes when you're not focused on it</li>
+                            </ol>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day3-redirect">
+                                <label for="day3-redirect">Practiced attention redirect</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 4 -->
+            <div class="day-card" id="day4">
+                <div class="day-header">
+                    <span class="day-title">Day 4: Emotions and Physical Pain</span>
+                    <span class="day-date">The Mind-Body Connection</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: How Emotions Create Real Physical Sensations</h4>
+                    <p>Understanding the direct link between emotional and physical pain.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 Emotions Live in the Body</h4>
+                    <p>Brain scans show that emotional pain and physical pain activate the exact same regions. When you feel emotional pain from stress, anger, or grief, your brain often expresses it as physical pain - especially in areas that already have some sensitivity, like your pelvis.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Research Insight:</strong> Women who had C-sections have only 3-5% chance of chronic scar pain (joyful event), while women with mastectomies have 30-50% chance (fearful event). Same surgery skill, different emotional context = different pain outcomes.
+                    </div>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Emotion-Body Connection Map</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Notice where you feel these emotions in your body:</p>
+                            <ul>
+                                <li><strong>Anger:</strong> Where do you feel it? (jaw, shoulders, pelvis?)</li>
+                                <li><strong>Sadness:</strong> Where does it sit? (chest, throat, belly?)</li>
+                                <li><strong>Fear:</strong> Where does it live? (stomach, pelvis, back?)</li>
+                                <li><strong>Joy:</strong> Where do you feel lightness?</li>
+                            </ul>
+                            <p><em>No judgment - just curious observation</em></p>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day4-mapping">
+                                <label for="day4-mapping">Completed emotion-body mapping</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Personality Traits Deep Dive</span>
+                            <span class="exercise-time">15 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p><strong>Why this matters:</strong> Research shows certain personality traits create chronic muscle tension and amplify pain signals. These aren't character flaws - they're protective strategies you developed, often in childhood. Understanding them is the first step to changing them.</p>
+                            
+                            <p style="margin-top: 15px;"><strong>Part 1: Rate each trait (1-10):</strong></p>
+                            
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                                <p><strong>Perfectionism:</strong> ___/10</p>
+                                <p style="color: #6c757d; font-size: 0.9em; margin-left: 20px;">Do you set impossibly high standards? Feel like nothing is ever good enough? This creates constant internal pressure and pelvic tension.</p>
+                            </div>
+                            
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                                <p><strong>People-pleasing:</strong> ___/10</p>
+                                <p style="color: #6c757d; font-size: 0.9em; margin-left: 20px;">Do you say yes when you mean no? Put others' needs first? This suppresses your authentic self and creates resentment that lives in the body.</p>
+                            </div>
+                            
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                                <p><strong>Difficulty expressing anger:</strong> ___/10</p>
+                                <p style="color: #6c757d; font-size: 0.9em; margin-left: 20px;">Do you swallow anger? Feel guilty when mad? Unexpressed anger often settles in the pelvis and lower back.</p>
+                            </div>
+                            
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                                <p><strong>Taking responsibility for others' emotions:</strong> ___/10</p>
+                                <p style="color: #6c757d; font-size: 0.9em; margin-left: 20px;">Do you feel responsible for making everyone happy? This hypervigilance keeps your nervous system on high alert.</p>
+                            </div>
+                            
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                                <p><strong>Self-criticism:</strong> ___/10</p>
+                                <p style="color: #6c757d; font-size: 0.9em; margin-left: 20px;">Is your inner voice harsh? Do you beat yourself up? This internal attack keeps your brain in danger mode.</p>
+                            </div>
+                            
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 10px 0;">
+                                <p><strong>Difficulty setting boundaries:</strong> ___/10</p>
+                                <p style="color: #6c757d; font-size: 0.9em; margin-left: 20px;">Do you struggle to say no? Let people cross your limits? Without boundaries, your body becomes the boundary through pain.</p>
+                            </div>
+                            
+                            <p style="margin-top: 20px;"><strong>Part 2: Reflection (this is why it takes 15 minutes):</strong></p>
+                            <p>For your top 2 highest-scoring traits, write about:</p>
+                            <ul>
+                                <li>When did this trait begin? (Often childhood)</li>
+                                <li>How did it protect you then?</li>
+                                <li>How is it hurting you now?</li>
+                                <li>What would happen if you let it go?</li>
+                            </ul>
+                            
+                            <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                <p><strong>💡 Key Insight:</strong> Traits scoring 7+ are directly feeding your pain. In future weeks, we'll work on expressing anger safely, setting boundaries, and quieting your inner critic. For now, just notice these patterns with compassion - they've been trying to protect you.</p>
+                            </div>
+                            
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day4-traits">
+                                <label for="day4-traits">Completed full traits inventory & reflection</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Emotional Release Writing</span>
+                            <span class="exercise-time">15 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Write about a time you felt angry but couldn't express it. Include:</p>
+                            <ul>
+                                <li>What happened?</li>
+                                <li>What did you want to say/do?</li>
+                                <li>What did you actually do?</li>
+                                <li>Where did that unexpressed emotion go in your body?</li>
+                            </ul>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day4-writing">
+                                <label for="day4-writing">Completed emotional writing</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 5 -->
+            <div class="day-card" id="day5">
+                <div class="day-header">
+                    <span class="day-title">Day 5: Your Brain's Alarm System</span>
+                    <span class="day-date">Calming the Danger Signal</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Understanding and Resetting Your Danger Alarm</h4>
+                    <p>Learning why your brain thinks you're in danger when you're actually safe.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 The Overprotective Brain</h4>
+                    <p>Your brain's #1 job is to keep you safe. With chronic pain, it's like having a smoke detector that goes off when you make toast. The alarm (pain) is real, but the danger isn't. Your brain has become hypervigilant, especially about your pelvic area.</p>
+                    
+                    <div class="key-concept">
+                        <strong>The Good News:</strong> Just like you can teach a smoke detector the difference between smoke and steam, you can teach your brain the difference between actual danger and safe sensations.
+                    </div>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">High-Alert Behavior Check</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Which of these high-alert behaviors do you do?</p>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="alert1">
+                                <label for="alert1">Constantly scanning body for pain</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="alert2">
+                                <label for="alert2">Rushing through daily activities</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="alert3">
+                                <label for="alert3">Checking phone immediately upon waking</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="alert4">
+                                <label for="alert4">No breaks between stressful tasks</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="alert5">
+                                <label for="alert5">Staying in conversations that feel trapped</label>
+                            </div>
+                            <p><em>Pick ONE to change this week</em></p>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Safety Messages Practice</span>
+                            <span class="exercise-time">5 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Throughout the day, send your brain safety messages:</p>
+                            <ul>
+                                <li>"I am safe in this moment"</li>
+                                <li>"My body knows how to heal"</li>
+                                <li>"This sensation is not dangerous"</li>
+                                <li>"My nervous system is just being protective"</li>
+                            </ul>
+                            <p>Say these especially when you notice tension or worry.</p>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day5-safety">
+                                <label for="day5-safety">Practiced safety messages</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Creating a Calm Evening</span>
+                            <span class="exercise-time">30 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Tonight, create a calm transition to sleep:</p>
+                            <ul>
+                                <li>No screens 30 minutes before bed</li>
+                                <li>Gentle stretching or breathing</li>
+                                <li>Write 3 things you're grateful for</li>
+                                <li>Visualize your healing journey</li>
+                            </ul>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day5-evening">
+                                <label for="day5-evening">Created calm evening routine</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="special-note">
+                    <h5>🌟 Milestone Check</h5>
+                    <p>You're over halfway through Week 1! Notice any small shifts? Even tiny changes matter - your brain is already starting to learn new patterns.</p>
+                </div>
+            </div>
+            
+            <!-- Day 6 -->
+            <div class="day-card" id="day6">
+                <div class="day-header">
+                    <span class="day-title">Day 6: Building Your Evidence File</span>
+                    <span class="day-date">Strengthening Belief</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Collecting Proof That Your Brain Can Change</h4>
+                    <p>Gathering evidence that neuroplastic pain can be reversed.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 The Power of Evidence</h4>
+                    <p>Your brain needs proof to change its beliefs. Every piece of evidence that your pain is neuroplastic (brain-generated) rather than purely structural weakens the pain pathways. With endo, we're not denying the condition exists - we're recognizing how much the brain amplifies it.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Success Story:</strong> In studies, people with decades of chronic pain became pain-free once they truly understood and believed their pain was neuroplastic. Belief isn't just helpful - it's essential.
+                    </div>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Evidence Collection</span>
+                            <span class="exercise-time">20 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Write down ALL evidence that your pain has neuroplastic features:</p>
+                            <ul>
+                                <li>Times pain disappeared during enjoyable activities</li>
+                                <li>Pain that doesn't match your cycle</li>
+                                <li>Pain that moves or spreads</li>
+                                <li>Pain worse with stress than physical activity</li>
+                                <li>Different pain levels for same activities</li>
+                                <li>Pain that started during emotional stress</li>
+                                <li>Fear making pain worse</li>
+                            </ul>
+                            <p><em>Aim for at least 5 pieces of evidence</em></p>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day6-evidence">
+                                <label for="day6-evidence">Collected my evidence</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Success Story Reading</span>
+                            <span class="exercise-time">15 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Read or listen to one success story of someone who overcame chronic pelvic pain using mind-body techniques. Notice:</p>
+                            <ul>
+                                <li>How their symptoms were similar to yours</li>
+                                <li>What helped them believe in neuroplastic pain</li>
+                                <li>Their breakthrough moments</li>
+                            </ul>
+                            <p><em>Resources: Curable app, Tell Me About Your Pain podcast, The Way Out book</em></p>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day6-story">
+                                <label for="day6-story">Read/heard a success story</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Letter to Your Brain</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Write a compassionate letter to your brain:</p>
+                            <ul>
+                                <li>Thank it for trying to protect you</li>
+                                <li>Acknowledge it's been working overtime</li>
+                                <li>Gently explain you're safe now</li>
+                                <li>Promise to work together on healing</li>
+                            </ul>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day6-letter">
+                                <label for="day6-letter">Wrote letter to my brain</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Day 7 -->
+            <div class="day-card" id="day7">
+                <div class="day-header">
+                    <span class="day-title">Day 7: Integration & Planning Ahead</span>
+                    <span class="day-date">Celebrating Progress</span>
+                </div>
+                
+                <div class="day-theme">
+                    <h4>Today's Focus: Consolidating Learning & Preparing for Week 2</h4>
+                    <p>Reflecting on insights and setting intentions for deeper work.</p>
+                </div>
+                
+                <div class="education-section">
+                    <h4>📚 The Journey Ahead</h4>
+                    <p>You've built a foundation of understanding. You know that your pain is real AND that your brain is amplifying it beyond what the endometriosis alone would cause. Next week, we'll start the active work of retraining your nervous system through somatic tracking and gentle exposure.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Remember:</strong> Healing isn't linear. Some days will be harder. That's not failure - it's your brain testing the new patterns. Trust the process.
+                    </div>
+                </div>
+                
+                <div class="exercises-section">
+                    <h4>Today's Exercises</h4>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Week 1 Reflection</span>
+                            <span class="exercise-time">15 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Journal about your week:</p>
+                            <ul>
+                                <li>What was your biggest insight?</li>
+                                <li>What evidence convinced you most?</li>
+                                <li>Where did you notice fear affecting your pain?</li>
+                                <li>What small changes did you observe?</li>
+                                <li>What feels different about your understanding?</li>
+                            </ul>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day7-reflection">
+                                <label for="day7-reflection">Completed weekly reflection</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Celebration Practice</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Celebrate your commitment to healing:</p>
+                            <ul>
+                                <li>List 3 things you're proud of from this week</li>
+                                <li>Acknowledge your courage in trying something new</li>
+                                <li>Do something kind for yourself today</li>
+                                <li>Share your progress with someone supportive</li>
+                            </ul>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day7-celebrate">
+                                <label for="day7-celebrate">Celebrated my progress</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-item">
+                        <div class="exercise-header">
+                            <span class="exercise-title">Setting Intentions for Week 2</span>
+                            <span class="exercise-time">10 min</span>
+                        </div>
+                        <div class="exercise-content">
+                            <p>Prepare for next week's somatic work:</p>
+                            <ul>
+                                <li>Choose one trigger you're willing to work with</li>
+                                <li>Identify your #1 fear to address</li>
+                                <li>Set a self-compassion intention</li>
+                                <li>Commit to continuing even when it's hard</li>
+                            </ul>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="day7-intentions">
+                                <label for="day7-intentions">Set Week 2 intentions</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="special-note">
+                    <h5>🎉 Week 1 Complete!</h5>
+                    <p>You've taken the first crucial steps. Your brain is already beginning to question its old patterns. Remember: 66% of people in the studies became pain-free. You're on your way. Next week, we'll begin the active rewiring process with somatic tracking - approaching your sensations with curiosity instead of fear.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Save progress to localStorage
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            // Load saved state
+            const saved = localStorage.getItem(checkbox.id);
+            if (saved === 'true') {
+                checkbox.checked = true;
+            }
+            
+            // Save state on change
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+                
+                // Check if day is complete
+                checkDayCompletion();
+            });
+        });
+        
+        function checkDayCompletion() {
+            document.querySelectorAll('.day-card').forEach(dayCard => {
+                const checkboxes = dayCard.querySelectorAll('input[type="checkbox"]:not(.fit-checkbox):not(.fear-checkbox)');
+                const checkedBoxes = dayCard.querySelectorAll('input[type="checkbox"]:checked:not(.fit-checkbox):not(.fear-checkbox)');
+                
+                if (checkboxes.length > 0 && checkboxes.length === checkedBoxes.length) {
+                    dayCard.classList.add('completed-day');
+                } else {
+                    dayCard.classList.remove('completed-day');
+                }
+            });
+        }
+        
+        // Check completion on load
+        checkDayCompletion();
+    </script>
+</body>
+</html>
